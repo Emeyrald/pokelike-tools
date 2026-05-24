@@ -1,4 +1,4 @@
-# pokelike-tools
+# Pokelike Tools
 
 Browser scripting tools and experiments for [pokelike.xyz](https://pokelike.xyz), a Pokémon-inspired roguelike autobattler.
 

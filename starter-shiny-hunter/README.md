@@ -1,4 +1,4 @@
-# starter-shiny-hunter
+# Starter Shiny Hunter
 
 A browser bookmarklet that automates the soft-reset loop for shiny starter hunting on [pokelike.xyz](https://pokelike.xyz).
 

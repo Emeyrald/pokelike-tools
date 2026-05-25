@@ -1,24 +1,29 @@
 # Catch Shiny Hunter
 
-A browser bookmarklet that automates the reroll loop for shiny catch hunting on [pokelike.xyz](https://pokelike.xyz).
+A browser DevTools snippet that automates the reroll loop for shiny catch hunting on [pokelike.xyz](https://pokelike.xyz).
 
 ## What it does
 
 Catch nodes in the game display 3 randomly selected Pokémon from the current area, each with a 1-2% chance to roll shiny (2% with the Shiny Charm, 1% without it). Hunting for a shiny at a catch node manually isn't really possible in normal mode — refreshing the page counts the node as having been skipped.
 
-This bookmarklet works around that by nulling `state.savedCatch` between iterations and calling the game's internal `doCatchNode()` function repeatedly until either any shiny appears (default) or a specific species rolls shiny. When found, it clicks the card to catch it.
+This snippet works around that by nulling `state.savedCatch` between iterations and calling the game's internal `doCatchNode()` function repeatedly until either any shiny appears (default) or a specific species rolls shiny. When found, it clicks the card to catch it.
 
 At 2% per Pokémon × 3 Pokémon per node, expected attempts for any-shiny ≈ 17. For a specific species, the expected count depends on how often that species appears in the node's pool. The script runs the loop at native JS speed, so a successful hunt typically completes in under a second.
 
 ## How to use
 
-1. Add the contents of [`bookmarklet.txt`](./bookmarklet.txt) as a new bookmark in your browser. The URL field should start with `javascript:`. (If your browser strips this prefix on save, re-add it manually by editing the bookmark.)
-2. Visit pokelike.xyz and navigate a run until you land on a catch node (the catch screen must be the active screen).
-3. Click the bookmark. This loads the helper functions into the page.
-4. Open the browser console and run either:
+1. Open pokelike.xyz and navigate a run until you land on a catch node (the catch screen must be the active screen).
+2. Open Chrome/Edge DevTools (F12 or Ctrl+Shift+I (Windows) or Cmd+Opt+I (Mac)) and go to the **Sources** panel.
+3. Find the **Snippets** tab in the left sidebar (under the `>>` overflow menu if not visible).
+4. Click **New snippet**. Name it `catch-shiny-hunter`.
+5. Paste the contents of [`catch-shiny-hunter.js`](./catch-shiny-hunter.js) into the snippet editor.
+6. Press **Ctrl+Enter** (Cmd+Enter on Mac) or click **Run** to load the helpers into the page.
+7. Switch to the **Console** panel and run either:
    - `catchShinyHunt()` to catch any shiny that appears
    - `catchShinyHunt({ species: 'PokemonName' })` to hunt for a specific species
-5. Watch the console for progress logs. The script catches the shiny when found.
+8. Watch the console for progress logs. The script catches the shiny when found.
+
+Snippets persist across browser sessions, so steps 2–5 are one-time setup. After that, the workflow is: land on a catch node, run the snippet, call `catchShinyHunt()` from the console.
 
 ## How it works
 
@@ -32,11 +37,10 @@ The full source is in [`catch-shiny-hunter.js`](./catch-shiny-hunter.js). The hi
 
 ## Notes
 
-Unlike the starter hunter, this bookmarklet does **not** use an IIFE wrapper. Something in `doCatchNode`'s call chain breaks when invoked from inside a closure-scoped function — the exact cause wasn't pinned down, but skipping the IIFE and assigning helpers directly to `window` avoids the issue.
+This script was originally packaged as a bookmarklet (like the starter hunter originally was), but bookmarklet execution would intermittently fail with a `ReferenceError` from inside the game's minified code when calling `doCatchNode` in a loop. The same code, pasted directly into the console or run as a DevTools snippet, works reliably. The exact cause wasn't pinned down — something about the execution context bookmarklets create differs from the console/snippet context in a way that affects `doCatchNode`'s call chain. After hitting this, both tools in this repo were standardized on DevTools snippets for consistency and reliability.
 
 If the target species isn't in the catch node's eligible pool (which depends on map index and gen settings), `catchShinyHunt({ species: 'Name' })` will run all 1000 iterations without finding a match. Use the no-argument form for any-shiny hunting if you don't care which Pokémon you get.
 
 ## Files
 
-- `catch-shiny-hunter.js` — readable source, what you'd write or edit.
-- `bookmarklet.txt` — single-line `javascript:`-prefixed string, ready to paste into a bookmark.
+- `catch-shiny-hunter.js` — readable source, paste into a DevTools snippet.

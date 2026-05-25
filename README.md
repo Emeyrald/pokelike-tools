@@ -7,10 +7,10 @@ Built primarily as a learning project to explore JavaScript, DOM manipulation, a
 ## Projects
 
 ### [starter-shiny-hunter](./starter-shiny-hunter/)
-A bookmarklet that automates soft-resetting the starter selection screen until a chosen starter rolls shiny. Replaces a tedious manual reroll loop with a one-click script.
+A DevTools snippet that automates soft-resetting the starter selection screen until a chosen starter rolls shiny. Replaces a tedious manual reroll loop with a single call from the browser console.
 
 ### [catch-shiny-hunter](./catch-shiny-hunter/)
-A bookmarklet that automates rerolling catch nodes until a shiny appears (any species or a specific one). Adapts the starter hunter's pattern to a screen that persists its rolls, by nulling the saved state between iterations.
+A DevTools snippet that automates rerolling catch nodes until a shiny appears (any species or a specific one). Adapts the starter hunter's pattern to a screen that persists its rolls, by nulling the saved state between iterations.
 
 ### agent *(planned)*
 An autonomous agent that plays full runs by reading game state, scoring decisions via heuristics, and clicking through events. See [agent/DESIGN.md](./agent/DESIGN.md) for the design doc.
@@ -21,7 +21,7 @@ An autonomous agent that plays full runs by reading game state, scoring decision
 - Async/await patterns and the difference between awaiting a function reference vs. a function call (debugged the hard way).
 - Designing small, composable helpers (`isShiny`, `findCard`) and parameterizing them for reuse.
 - Extending a script across two similar-but-different game screens by identifying the structural difference (transient render vs. persisted state) rather than rewriting from scratch.
-- Packaging scripts as bookmarklets for distribution without a userscript manager, including a real bug where IIFE-wrapped bookmarklets behaved differently from console-pasted code when calling certain game functions.
+- Choosing the right packaging for the job: bookmarklets are convenient when they work, but execution context can affect how code interacts with a page's bundled module scope. After bookmarklet packaging proved unreliable for one of the tools, standardized both on DevTools snippets for consistency and reliability.
 
 ## Note
 
